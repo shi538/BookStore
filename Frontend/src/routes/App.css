@@ -1,0 +1,82 @@
+
+@import "tailwindcss";
+@plugin "daisyui";
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+body{
+  font-family: "Poppins";
+  
+}
+.menu li > a:hover {
+  background-color: rgb(219, 204, 204) !important;
+}
+
+.menu li:hover,
+.menu li > *:hover {
+  background-color: transparent !important;
+}
+#card-shadow {
+  box-shadow: 0px 10px 10px -5px rgb(80, 176, 231); /* x-offset, y-offset, blur, color */
+}
+
+.logindialog{
+  
+    pointer-events: none;
+    visibility: hidden;
+    position: fixed;
+    inset: calc(0.25rem /* 4px */ * 0) /* 0rem = 0px */;
+    margin: calc(0.25rem /* 4px */ * 0) /* 0rem = 0px */;
+    display: grid;
+    height: 100%;
+    max-height: none;
+    width: 100%;
+    max-width: none;
+    align-items: center;
+    justify-items: center;
+    background-color: transparent;
+    padding: calc(0.25rem /* 4px */ * 0) /* 0rem = 0px */;
+    color: inherit;
+    overflow-x: hidden;
+    transition: translate 0.3s ease-out, visibility 0.3s allow-discrete, background-color 0.3s ease-out, opacity 0.1s ease-out;
+    overflow-y: hidden;
+    overscroll-behavior: contain;
+    z-index: 999;
+    &::backdrop {
+        display: none;
+    }
+    &.modal-open, &[open], &:target {
+        pointer-events: auto;
+        visibility: visible;
+        opacity: 100%;
+        background-color: oklch(0% 0 0/ 0.4);
+        .modal-box {
+            translate: 0 0;
+            scale: 1;
+            opacity: 1;
+        }
+    }
+    @starting-style {
+        &.modal-open, &[open], &:target {
+            visibility: hidden;
+            opacity: 0%;
+        }
+    }
+
+}
+
+.login-box{
+  grid-column-start: 1;
+    grid-row-start: 1;
+   
+    max-height: 100vh;
+    width: calc(11/12 * 100%) /* 91.6667% */;
+    max-width: 32rem /* 512px */;
+     backdrop-filter: blur(8px); /* Blurs background */
+  background-color: rgba(247, 240, 240, 0.3); 
+    padding: calc(0.25rem /* 4px */ * 6) /* 1.5rem = 24px */;
+    transition: translate 0.3s ease-out, scale 0.3s ease-out, opacity 0.2s ease-out 0.05s, box-shadow 0.3s ease-out;
+    border-top-left-radius: var(--modal-tl, var(--radius-box) /* var(--radius-box) */);
+    border-top-right-radius: var(--modal-tr, var(--radius-box) /* var(--radius-box) */);
+    border-bottom-left-radius: var(--modal-bl, var(--radius-box) /* var(--radius-box) */);
+}
