@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom"
 import { useForm } from "react-hook-form"
 import { useNavigate } from "react-router-dom";
+import { signup } from "../services/authServices";
 const SignUp = () => {
      const {
         register,
@@ -10,9 +11,17 @@ const SignUp = () => {
       } = useForm();
        const navigate = useNavigate();  // create navigate function
       const onSubmit=async (data)=>{
-
-        console.log(data);  
-     await new Promise((resolve=>setTimeout(resolve,5000)));
+   signup(data.email,data.password,data.name).then(Response=>{
+        console.log(Response);
+        if(Response.message==="User created successfully"){
+            alert("User created successfully");
+        }
+    }).catch(err=>{
+        console.error("Error during signup:", err);
+        alert("Error during signup: " + err.message);
+    });
+        // After successful signup, you can redirect or show a success message
+        // For example, navigate to the home page or show a success modal   
     navigate("/"); 
     
   document.getElementById("my_modal_3").show();// redirect to /about
@@ -35,15 +44,15 @@ const SignUp = () => {
                         </div>
                         <div className="flex flex-col gap-y-1">
                              <label htmlFor="email">Email:</label>
-                            <input type="email" placeholder="Enter your email" id="email" name="email" className="border border-gray-500 py-2 rounded-md pl-2"
-                              {...register("name",{required:{value:true,message:"This field is required"}})}
+                            <input type="email" placeholder="Enter your email" id="email" className="border border-gray-500 py-2 rounded-md pl-2"
+                              {...register("email",{required:{value:true,message:"This field is required"}})}
                         />
                         {errors.email && <p className="text-red-600">{errors.name.message}</p>}
                         </div>
                         <div className="flex flex-col gap-y-1">
                              <label htmlFor="password">Password:</label>
-                            <input type="password" placeholder="Enter your password" id="password" name="email" className="border border-gray-500 py-2 rounded-md pl-2" 
-                              {...register("name",{required:{value:true,message:"This field is required"}})}
+                            <input type="password" placeholder="Enter your password" id="password" className="border border-gray-500 py-2 rounded-md pl-2" 
+                              {...register("password",{required:{value:true,message:"This field is required"}})}
                         />
                         {errors.password && <p className="text-red-600">{errors.name.message}</p>}
                         </div>

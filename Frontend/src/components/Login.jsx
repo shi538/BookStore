@@ -1,15 +1,26 @@
 import React from "react";
 import { Link } from "react-router-dom";
 import { useForm } from "react-hook-form"
+import { login } from "../services/authServices";
+import { useNavigate } from "react-router-dom";
 function Login() {
    const {
     register,
     handleSubmit,
     watch,
-    formState: { errors },
+    formState: { errors,isSubmitting },
   } = useForm()
-  const onSubmit=(data)=>{
-    console.log(data);
+  const onSubmit=async (data)=>{
+    login(data.email,data.password).then(Response=>{
+        console.log(Response);
+        if(Response.message==="Login successful"){
+          alert("Login successful");}
+           window.location.reload();
+    }).catch(err=>{
+      console.log("Error during login",err);
+      alert("Error during login",err)
+    })
+     document.getElementById("my_modal_3").close();
   }
   return (
 
@@ -24,10 +35,16 @@ function Login() {
         <form onSubmit={handleSubmit(onSubmit)}>
           <div className="flex flex-col gap-y-6 text-black  font-medium">
             <h1 className="text-white">Login here..</h1>
-            <input type="email" placeholder="Enter your email" name="email" className="border border-gray-500 py-2 font-normal rounded-md pl-2" />
-            <input type="paswword" placeholder="Enter your password" name="email" className="border border-gray-500 font-normal py-2 rounded-md pl-2" />
-          
-            <input type="submit" className="bg-pink-400 p-2 rounded-md w-auto" />
+            <input type="email" placeholder="Enter your email" className="border border-gray-500 py-2 font-normal rounded-md pl-2" 
+             {...register("email",{required:{value:true,message:"This field is required"}})}/>
+                        {errors.email && <p className="text-red-600">{errors.name.message}</p>}
+            
+            <input type="password" placeholder="Enter your password" className="border border-gray-500 font-normal py-2 rounded-md pl-2" {...register("password",{required:{value:true,message:"This field is required"}})}
+                        />
+                        {errors.password && <p className="text-red-600">{errors.name.message}</p>}
+            <input type="submit" className="bg-pink-400 p-2 rounded-md w-auto"
+             disabled={isSubmitting}
+                        value={isSubmitting?"Submitting":"Submit"} />
               <div className="flex justify-end">
             <p>New User <Link className="font-light underline text-blue-500" to="/signup"  onClick={() => document.getElementById("my_modal_3").close()}>SignUp</Link></p></div>
           </div>

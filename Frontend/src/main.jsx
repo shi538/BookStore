@@ -9,6 +9,8 @@ import HomePage from './components/homePage';
 import Course from './courseSection/components/course';
 import Login from './components/Login';
 import SignUp from './components/SignUp';
+import ProtectedRoute from './components/ProtectedRoutes';
+import { AuthProvider } from './Context/AuthProvider';
 const router=createBrowserRouter([
 {
   path:'/',
@@ -20,7 +22,11 @@ const router=createBrowserRouter([
     },
     {
       path:'/courses',
-      element:<Course/>
+      element:(
+        <ProtectedRoute>
+            <Course/>
+        </ProtectedRoute>
+    )
     },
     {
       path:'/signup',
@@ -31,6 +37,8 @@ const router=createBrowserRouter([
 ])
 createRoot(document.getElementById('root')).render(
   <StrictMode>
-   <RouterProvider router={router}/>
+    <AuthProvider>    {/* ✅ wrap everything */}
+      <RouterProvider router={router}/>
+    </AuthProvider>
   </StrictMode>,
-)
+);

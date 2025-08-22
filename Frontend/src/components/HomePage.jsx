@@ -55,7 +55,7 @@ const filterData=list.filter((data)=>data.categaory==="Free");
             doloremque veritatis facilis! Non molestias ut optio.
           </h1>
           
-         <input type="text" className="hover:bg-white  focus:bg-white border border-gray-300 outline-none  bg-white  text-lg p-2  rounded-2xl mt-6 pl-4 pr-4" placeholder="search" name="seearch"></input>
+         <input type="text" className="hover:bg-white  focus:bg-white border border-gray-300 dark:bg-black dark:text-white outline-none  bg-white  text-lg p-2  rounded-2xl mt-6 pl-4 pr-4" placeholder="search" name="seearch"></input>
          <div className="mt-3 ml-1 text-sm">
        <button className="bg-pink-600 rounded-lg py-1.5 px-2 ">Submit</button></div>
        

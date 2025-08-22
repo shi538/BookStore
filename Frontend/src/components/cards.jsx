@@ -1,6 +1,9 @@
 import React from "react";
 import Slider from "react-slick";
 import list from "../../public/List.json"
+import { useState } from "react";
+import { useEffect } from "react";
+import { fetchAllItem } from "../services/courseItem";
 const Card = () => {
     var settings = {
     dots: true,
@@ -37,8 +40,15 @@ const Card = () => {
     ]
     
   };
-  console.log(list)
-  const filterData=list.filter((data)=>data.categaory === "Free");
+  const[freeListItem,setFreeListItem]=useState([]);
+  useEffect(()=>{
+fetchAllItem().then((item)=>{
+      setFreeListItem(item);
+    }).catch((error) => {
+      console.error("Error fetching items:", error);
+})
+  },[])
+  const filterData=freeListItem.filter((data)=>data.categaory === "Free");
   return (
     <div className=" shadow-amber-950 bg-white text-black dark:text-white dark:bg-black slider-container mt-[80px] ">
         

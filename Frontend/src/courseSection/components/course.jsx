@@ -1,10 +1,19 @@
 
-import React from 'react'
-import list from "../../../public/List.json"
+import { useEffect } from 'react'
+import { fetchAllItem } from '../../services/courseItem'
+import { useState } from 'react'
 const Course=()=> {
-    const filteredList=list.filter((data)=>data.categaory === "Paid")
+  
+  const [items, setItems] =useState([]);
+  useEffect(()=>{
+    fetchAllItem().then((item)=>{
+      console.log("Course Items:", item);
+      setItems(item);
+    })
+  },[])
+    const filteredList=items.filter((data)=>data.categaory === "Paid")
   return (
-    <div className='mt-18'>
+    <div className='mt-16'>
         <div className="min-h-screen bg-gradient-to-b dark:bg-black dark:text-white  from-blue-50 to-white py-10 px-4">
       <h1 className="text-3xl font-bold text-center mb-8">Paid Courses</h1>
       <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3 max-w-6xl mx-auto">

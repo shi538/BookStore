@@ -1,9 +1,13 @@
-import { useEffect, useState } from "react";
+import { useContext, useEffect, useState } from "react";
 import Login from "./Login"
+import { checkLoginStatus, destroyLoginStatusFrontend } from "../services/authServices";
+import { useAuth } from "../Context/AuthProvider";
 
 const Header = () => {
   const [sticky, setSticky] = useState(false);
   const [theme, setTheme] = useState(localStorage.getItem("theme") ? localStorage.getItem("theme") : "light")
+ const { user, loading, setUser } = useAuth();
+   console.log("User in Header:", user);
   const element = document.documentElement;
   useEffect(() => {
     const handlerScroll = () => {
@@ -17,7 +21,9 @@ const Header = () => {
     return () => {
       window.removeEventListener("scroll", handlerScroll);
     }
-  }, [])
+  }, []);
+  
+
   useEffect(() => {
     if (theme === "dark") {
       element.classList.add("dark");
@@ -29,6 +35,23 @@ const Header = () => {
       document.body.classList.remove("dark");
     }
   }, [theme])
+ 
+  const handleLogout = async () => {
+    try {
+      destroyLoginStatusFrontend().then(response=>{
+      console.log("Logout response:", response);
+        if (response.message === "Logout successful") {
+    setUser(null); // ✅ clear user state
+    console.log("Logout successful");
+    window.location.reload(); // ✅ reload page
+  } else {
+    console.error("Logout failed");
+  }
+     })
+    }catch(error){
+      console.error("Error during logout:", error);
+    }
+  }
 
   return (
     <div className={`w-full fixed  dark:text-white  top-0 right-0 left-0 dark:bg-black ${sticky ? "bg-blue-200  top-0 right-0 left-0 dark:bg-black dark:text-white shadow-lg sticky-navbar duration-300  flex items-center transition-all ease-in-out z-4" : " *:"
@@ -42,7 +65,7 @@ const Header = () => {
               </div>
               <ul
                 tabindex="0"
-                className="menu menu-sm dropdown-content bg-base-100 rounded-box z-1 mt-3 w-52 p-2 ">
+                className="menu menu-sm dropdown-content dark:text-white dark:bg-black bg-base-100 rounded-box z-1 mt-3 w-52 p-2 ">
                 <li><a href="/">Home</a></li>
                 <li><a href="/courses" >Courses</a></li>
                 <li><a>Contact Us</a></li>
@@ -56,8 +79,8 @@ const Header = () => {
           </div>
           <div className="flex items-center">
             <div>
-              <input type="text" placeholder="Search" className=" w-20 lg:hidden hover:bg-white dark:hover:bg-black 
-         dark:focus:bg-black focus:bg-white border dark:focus:text-white border-gray-300 outline-none dark:bg-black dark:text-white md:w-auto  bg-white rounded-2xl p-2" /></div>
+              <input type="text" placeholder="Search" className=" w-20 lg:hidden hover:bg-white dark:hover:bg-black  dark:bg-black dark:text-white
+         dark:focus:bg-black focus:bg-white border dark:focus:text-white border-gray-300 outline-none  md:w-auto  bg-white rounded-2xl p-2" /></div>
 
             <div className="!hover:bg-transparent hover:bg-white  focus:bg-white  lg:hidden">
 
@@ -88,13 +111,21 @@ const Header = () => {
 
             </div>
             <div className="lg:hidden ml-4">
-
-              <button
+{user?.loggedIn ? ( <button
+                className="btn"
+                onClick={handleLogout}
+              >
+                Logout
+              </button>) : (
+                 <button
                 className="btn"
                 onClick={() => document.getElementById("my_modal_3").show()}
               >
                 Login
               </button>
+              )}
+             
+             
             </div>
           </div>
         </div>
@@ -142,12 +173,20 @@ const Header = () => {
             </ul>
             <div className="">
               {/* Open the modal using document.getElementById('ID').showModal() method */}
-              <button
+              {user?.loggedIn ? ( <button
+                className="btn"
+                onClick={handleLogout}
+              >
+                Logout
+              </button>) : (
+                 <button
                 className="btn"
                 onClick={() => document.getElementById("my_modal_3").show()}
               >
                 Login
               </button>
+              )}
+             
              
             </div>
 
